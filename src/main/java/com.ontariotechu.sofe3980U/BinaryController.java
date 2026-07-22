@@ -23,13 +23,39 @@ public class BinaryController {
         model.addAttribute("operand1", operand1);
         model.addAttribute("operator", operator);
         model.addAttribute("operand2", operand2);
+
         Binary number1=new Binary (operand1);
         Binary number2=new Binary (operand2);
-        switch(operator)
-        {
+
+        switch (operator) {
             case "+":
-                model.addAttribute("result", Binary.add(number1,number2).getValue());
+                model.addAttribute(
+                        "result",
+                        Binary.add(number1, number2).getValue()
+                );
                 return "result";
+
+            case "*":
+                model.addAttribute(
+                        "result",
+                        Binary.multiply(number1, number2).getValue()
+                );
+                return "result";
+
+            case "&":
+                model.addAttribute(
+                        "result",
+                        Binary.and(number1, number2).getValue()
+                );
+                return "result";
+
+            case "|":
+                model.addAttribute(
+                        "result",
+                        Binary.or(number1, number2).getValue()
+                );
+                return "result";
+
             default:
                 return "error";
         }
