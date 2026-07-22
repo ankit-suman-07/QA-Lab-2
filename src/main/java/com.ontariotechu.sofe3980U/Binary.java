@@ -86,4 +86,97 @@ public class Binary
         return result;
 
     }
+
+    /**
+     * Multiplies two binary numbers using binary shift-and-add.
+     *
+     * @param num1 first binary number
+     * @param num2 second binary number
+     * @return the product of num1 and num2
+     */
+    public static Binary multiply(Binary num1, Binary num2) {
+        Binary result = new Binary("0");
+        String shiftedNumber = num1.getValue();
+
+        // Read the second operand from right to left.
+        for (int i = num2.getValue().length() - 1; i >= 0; i--) {
+            if (num2.getValue().charAt(i) == '1') {
+                result = Binary.add(result, new Binary(shiftedNumber));
+            }
+
+            // Left shift by appending one zero.
+            shiftedNumber = shiftedNumber + "0";
+        }
+
+        return result;
+    }
+
+    /**
+     * Performs a bitwise AND operation.
+     *
+     * @param num1 first binary number
+     * @param num2 second binary number
+     * @return the bitwise AND result
+     */
+    public static Binary and(Binary num1, Binary num2) {
+        String first = num1.getValue();
+        String second = num2.getValue();
+
+        int maximumLength = Math.max(first.length(), second.length());
+
+        first = padWithLeadingZeros(first, maximumLength);
+        second = padWithLeadingZeros(second, maximumLength);
+
+        String result = "";
+
+        for (int i = 0; i < maximumLength; i++) {
+            if (first.charAt(i) == '1' && second.charAt(i) == '1') {
+                result += "1";
+            } else {
+                result += "0";
+            }
+        }
+
+        return new Binary(result);
+    }
+
+    /**
+     * Performs a bitwise OR operation.
+     *
+     * @param num1 first binary number
+     * @param num2 second binary number
+     * @return the bitwise OR result
+     */
+    public static Binary or(Binary num1, Binary num2) {
+        String first = num1.getValue();
+        String second = num2.getValue();
+
+        int maximumLength = Math.max(first.length(), second.length());
+
+        first = padWithLeadingZeros(first, maximumLength);
+        second = padWithLeadingZeros(second, maximumLength);
+
+        String result = "";
+
+        for (int i = 0; i < maximumLength; i++) {
+            if (first.charAt(i) == '1' || second.charAt(i) == '1') {
+                result += "1";
+            } else {
+                result += "0";
+            }
+        }
+
+        return new Binary(result);
+    }
+
+    /**
+     * Adds leading zeros until a binary string reaches the required length.
+     */
+    private static String padWithLeadingZeros(String number, int requiredLength) {
+        while (number.length() < requiredLength) {
+            number = "0" + number;
+        }
+
+        return number;
+    }
 }
