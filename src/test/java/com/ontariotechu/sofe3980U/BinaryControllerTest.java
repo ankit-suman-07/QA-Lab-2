@@ -58,4 +58,46 @@ public class BinaryControllerTest {
                 .andExpect(model().attribute("operand1", "111"));
     }
 
+    @Test
+    public void postMultiply() throws Exception {
+        this.mvc.perform(post("/")
+                        .param("operand1", "110")
+                        .param("operator", "*")
+                        .param("operand2", "101"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("result"))
+                .andExpect(model().attribute("operand1", "110"))
+                .andExpect(model().attribute("operator", "*"))
+                .andExpect(model().attribute("operand2", "101"))
+                .andExpect(model().attribute("result", "11110"));
+    }
+
+    @Test
+    public void postAnd() throws Exception {
+        this.mvc.perform(post("/")
+                        .param("operand1", "1101")
+                        .param("operator", "&")
+                        .param("operand2", "1011"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("result"))
+                .andExpect(model().attribute("operand1", "1101"))
+                .andExpect(model().attribute("operator", "&"))
+                .andExpect(model().attribute("operand2", "1011"))
+                .andExpect(model().attribute("result", "1001"));
+    }
+
+    @Test
+    public void postOr() throws Exception {
+        this.mvc.perform(post("/")
+                        .param("operand1", "1101")
+                        .param("operator", "|")
+                        .param("operand2", "0011"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("result"))
+                .andExpect(model().attribute("operand1", "1101"))
+                .andExpect(model().attribute("operator", "|"))
+                .andExpect(model().attribute("operand2", "0011"))
+                .andExpect(model().attribute("result", "1111"));
+    }
+
 }

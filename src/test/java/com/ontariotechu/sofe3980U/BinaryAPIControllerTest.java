@@ -48,4 +48,58 @@ public class BinaryAPIControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$.result").value(10001))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.operator").value("add"));
     }
+
+    @Test
+    public void multiply() throws Exception {
+        this.mvc.perform(get("/multiply")
+                        .param("operand1", "110")
+                        .param("operand2", "101"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("11110"));
+
+        this.mvc.perform(get("/multiply_json")
+                        .param("operand1", "110")
+                        .param("operand2", "101"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.operand1").value("110"))
+                .andExpect(jsonPath("$.operand2").value("101"))
+                .andExpect(jsonPath("$.operator").value("multiply"))
+                .andExpect(jsonPath("$.result").value("11110"));
+    }
+
+    @Test
+    public void and() throws Exception {
+        this.mvc.perform(get("/and")
+                        .param("operand1", "1101")
+                        .param("operand2", "1011"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("1001"));
+
+        this.mvc.perform(get("/and_json")
+                        .param("operand1", "1101")
+                        .param("operand2", "1011"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.operand1").value("1101"))
+                .andExpect(jsonPath("$.operand2").value("1011"))
+                .andExpect(jsonPath("$.operator").value("and"))
+                .andExpect(jsonPath("$.result").value("1001"));
+    }
+
+    @Test
+    public void or() throws Exception {
+        this.mvc.perform(get("/or")
+                        .param("operand1", "1101")
+                        .param("operand2", "0011"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("1111"));
+
+        this.mvc.perform(get("/or_json")
+                        .param("operand1", "1101")
+                        .param("operand2", "0011"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.operand1").value("1101"))
+                .andExpect(jsonPath("$.operand2").value("11"))
+                .andExpect(jsonPath("$.operator").value("or"))
+                .andExpect(jsonPath("$.result").value("1111"));
+    }
 }
