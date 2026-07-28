@@ -1,0 +1,11 @@
+# Exclude Git metadata
+.git
+.git/**
+
+# Exclude IDE and macOS files
+.idea
+.DS_Store
+*.iml
+
+# Exclude the ignore file itself from Cloud Build uploads
+.gcloudignore
